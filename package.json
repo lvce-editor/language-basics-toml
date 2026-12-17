@@ -20,8 +20,8 @@
     "typescript": "^6.0.3"
   },
   "prettier": {
+    "printWidth": 150,
     "semi": false,
-    "singleQuote": true,
-    "printWidth": 180
+    "singleQuote": true
   }
 }
