@@ -95,14 +95,14 @@ const RE_COMBINATOR = /^[\+\>\~]/
 const RE_LANGUAGE_CONSTANT = /^(?:true|false)\b/
 const RE_EQUAL_SIGN = /^=/
 const RE_DOT = /^\./
-const RE_LOCAL_TIME = /\d{2}:\d{2}:\d{2}(?:\.\d+)?/
+const RE_LOCAL_TIME = /^\d{2}:\d{2}:\d{2}(?:\.\d+)?/
 const RE_QUOTE_DOUBLE = /^"/
 const RE_QUOTE_SINGLE = /^'/
 const RE_STRING_DOUBLE_QUOTE_CONTENT = /^[^"]+/
 const RE_STRING_SINGLE_QUOTE_CONTENT = /^[^']+/
 const RE_TRIPLE_DOUBLE_QUOTE = /^"{3}/
-const RE_TRIPLE_QUOTED_STRING_CONTENT_DOUBLE_QUOTES = /.*(?=""")/s
-const RE_TRIPLE_QUOTED_STRING_CONTENT_COMMON = /.*/s
+const RE_TRIPLE_QUOTED_STRING_CONTENT_DOUBLE_QUOTES = /^.*(?=""")/s
+const RE_TRIPLE_QUOTED_STRING_CONTENT_COMMON = /^.*/s
 
 export const initialLineState = {
   state: State.TopLevelContent,
@@ -122,7 +122,7 @@ export const tokenizeLine = (line, lineState) => {
   let tokens = []
   let token = TokenType.None
   let state = lineState.state
-  let stack = lineState.stack
+  let stack = [...lineState.stack]
   while (index < line.length) {
     const part = line.slice(index)
     switch (state) {
